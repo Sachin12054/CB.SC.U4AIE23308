@@ -1,0 +1,91 @@
+.app-shell {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #07111f 0%, #0d1629 50%, #1a1f2e 100%);
+}
+
+.app-shell[data-theme='light'] {
+  background: linear-gradient(135deg, #f8fafc 0%, #f4f7fb 50%, #eef3f8 100%);
+}
+
+.control-paper,
+.section-paper,
+.stat-card {
+  border-radius: 16px;
+  border: 1px solid rgba(127, 145, 182, 0.15);
+  backdrop-filter: blur(12px);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.control-paper {
+  padding: 24px;
+  margin-bottom: 28px;
+  background: rgba(13, 22, 41, 0.4);
+}
+
+.control-paper[data-theme='light'] {
+  background: rgba(255, 255, 255, 0.6);
+}
+
+.section-paper {
+  padding: 28px;
+  margin-bottom: 24px;
+  background: rgba(13, 22, 41, 0.5);
+}
+
+.section-paper[data-theme='light'] {
+  background: rgba(255, 255, 255, 0.8);
+}
+
+.stat-card {
+  padding: 20px;
+  border-radius: 14px;
+  min-height: 120px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background: rgba(13, 22, 41, 0.3);
+}
+
+.stat-card[data-theme='light'] {
+  background: rgba(255, 255, 255, 0.7);
+}
+
+/* MUI AppBar override */
+.MuiAppBar-root {
+  background: rgba(7, 17, 31, 0.7) !important;
+  backdrop-filter: blur(12px) !important;
+}
+
+[data-theme='light'] .MuiAppBar-root {
+  background: rgba(244, 247, 251, 0.8) !important;
+}
+
+/* Professional cards */
+.MuiCard-root {
+  border: 1px solid rgba(127, 145, 182, 0.12) !important;
+  backdrop-filter: blur(8px) !important;
+  transition: all 0.3s ease !important;
+}
+
+.MuiCard-root:hover {
+  border-color: rgba(124, 92, 255, 0.3) !important;
+  box-shadow: 0 8px 24px rgba(124, 92, 255, 0.12) !important;
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+@media (max-width: 600px) {
+  .control-paper,
+  .section-paper {
+    padding: 16px;
+    margin-bottom: 16px;
+  }
+
+  .stat-card {
+    padding: 16px;
+    min-height: 100px;
+  }
+}

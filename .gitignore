@@ -20,3 +20,10 @@ Thumbs.db
 # build output
 dist/
 build/
+
+# python
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+.Python

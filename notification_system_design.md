@@ -452,6 +452,36 @@ Implementation blueprint (minimal):
 
 This combination reduces per-page-load DB reads to near-zero for most users while keeping data timely.
 
+## Local Backend Steps
+
+1. Create the PostgreSQL database `notification_system`.
+2. Run the schema from `backend/schema.sql`.
+3. Copy `backend/.env.example` to `backend/.env` and set your PostgreSQL password.
+4. Start the backend with `npm run dev` inside `backend/`.
+5. Start the frontend with `npm run dev` inside `frontend/`.
+6. Open `http://localhost:3000`, paste a bearer token if you want auth on the backend, and load notifications.
+
+---
+
+# Stage 7: React Frontend
+
+Goal: build a responsive React app that shows all notifications and a priority inbox on separate pages.
+
+Approach:
+- React + Vite frontend running on `http://localhost:3000`.
+- Pages: Dashboard, All Notifications, Priority Inbox.
+- Query params: `limit`, `page`, `notification_type`.
+- API call uses the provided notifications endpoint and bearer token input.
+- Priority inbox sorts by type weight first and recency next.
+
+UI notes:
+- Responsive layout for desktop and mobile.
+- Simple cards, filters, and navigation.
+- No backend is required to start the UI build; the page reads from the API when a token is supplied.
+- In local development use the Vite proxy path `/api/notifications` to avoid browser CORS issues.
+- If the API returns 401, the token must be pasted before loading data.
+
+
 - **Database:** PostgreSQL for reliability and scalability
 - **Schema:** 3 main tables with proper relationships
 - **Indexes:** On frequently queried columns for speed
@@ -473,12 +503,13 @@ Efficient maintenance:
 - For streaming or large lists use a min-heap (size N) to keep top-N while scanning: O(M log N) time and O(N) memory (M = total items fetched).
 - For production keep a per-user sorted set in Redis (`ZADD user:top:N score id`), trim to N (`ZREMRANGEBYRANK`) — reads are O(log N) and returns top-N quickly.
 
-I added a runnable helper script at `scripts/priority.js` that fetches notifications from the provided API, computes scores, and prints the top-N entries.
+I added a runnable helper script at `stage6/main.py` that fetches notifications from the provided API, computes scores with a heap, and prints the top-N entries.
 
 Usage:
 
 ```
-node scripts/priority.js --limit=10 --url="http://20.207.122.201/evaluation-service/notifications" --token="<token>"
+cd stage6
+python main.py --limit 10 --token "<token>"
 ```
 
 Notes:
